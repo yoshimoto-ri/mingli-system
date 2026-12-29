@@ -1,6 +1,6 @@
 # 全面命理預測系統 (Mingli System)
 
-一套給 [Claude](https://claude.ai) 使用的命理分析 Skill 系統，整合紫微斗數、西洋占星、易經卜卦、農民曆擇日、姓名學、八字五行等多套命理工具，以精確運算（Python + Swiss Ephemeris + lunar-python）搭配 LLM 的解讀能力，並可將分析結果自動存入你自己的 Google Sheets。
+一套給 [Claude](https://claude.ai) 使用的命理分析 Skill 系統，整合紫微斗數、西洋占星、易經卜卦、農民曆擇日、姓名學、八字五行等多套命理工具，以精確運算（Python + Swiss Ephemeris + lunar-python）搭配 LLM 的解讀能力，並可將分析結果做成PDF。
 
 ## 為什麼要把運算和解讀分開？
 
@@ -20,7 +20,7 @@ Claude 是語言模型，長於理解與敘述，但不擅長精確的曆法換�
 | `name-numerology` | 姓名學（東方五格數理＋易經派姓名卦；西方畢氏數字學，支援英/法/德/拉丁文） |
 | `bazi-reference` | 八字速查表（十神、日主強弱、用神喜忌、格局分析、大運流年、六十甲子） |
 | `wuxing` | 陰陽五行底層引擎（生剋乘侮、八字五行分布、喜用神參考） |
-| `mingli-master` | 主控流程：收集資料 → 調度各 skill → 綜合解讀 → 寫入 Google Sheets |
+| `mingli-master` | 主控流程：收集資料 → 調度各 skill → 綜合解讀 → 匯出 PDF（選用：存入自己的 Google Sheets） |
 
 ## 安裝方式
 
@@ -37,9 +37,9 @@ cp -r mingli-system/skills/* ~/.claude/skills/
 pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented reportlab
 ```
 
-## 部署 Google Sheets 寫入端點（選用，但建議）
+## 選用：存入自己的 Google Sheets
 
-想要每次分析結果自動存檔，需要自己部署一個 Google Apps Script Web App（跑在你自己的 Google 帳號下，資料只存在你自己的 Drive，不會經過任何第三方）：
+不設定也能正常使用，報告可直接匯出 PDF。想要每次分析結果自動存檔，需要自己部署一個 Google Apps Script Web App（跑在你自己的 Google 帳號下，資料只存在你自己的 Drive，不會經過任何第三方）：
 
 1. 開 [script.google.com](https://script.google.com) → 新增專案
 2. 貼上 `mingli-master/assets/apps-script.gs` 全部內容 → 存檔
@@ -66,8 +66,8 @@ pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented reportl
 1. 詢問你要用哪個系統（易經卜卦／紫微／占星／綜合分析）
 2. 收集必要資料（性別、出生年月日時、出生地——缺一不可，尤其**性別**會影響紫微大限順逆行方向）
 3. 調度對應 skill 運算並產出報告
-4. 詢問是否需要輸出 PDF（可選）
-5. 自動存入你的 Google Sheets（如已設定 Webhook）
+4. 詢問是否需要輸出 PDF
+5. 選用：如已設定 Webhook，自動存入你自己的 Google Sheets
 
 ## 準確度驗證
 
