@@ -1,14 +1,14 @@
 ---
 name: mingli-master
-description: 全面命理預測系統主控流程。使用者只要提到算命、命盤、運勢、流年、卜卦、擇日、姓名學、星座命盤、問事、決策吉凶等任何命理相關需求,無論單一或多系統,都必須先啟動本skill作為入口。本skill負責詢問需求、調度對應命理skill運算、整合解讀,並將結論自動存入Google Sheets。
+description: 全面命理預測系統主控流程。使用者只要提到算命、命盤、運勢、流年、卜卦、擇日、姓名學、星座命盤、問事、決策吉凶等任何命理相關需求,無論單一或多系統,都必須先啟動本skill作為入口。本skill負責詢問需求、調度對應命理skill運算、整合解讀,可匯出 PDF,並可選用存入使用者自己的 Google Sheets。
 ---
 
 # 命理系統主控 (mingli-master)
 
 WEBHOOK_URL: (未設定,請依 README.md 部署 Apps Script 後填入你自己的網址,或在 config.json 設定)
 
-> ⚠️ 首次使用者:本 skill 需要你自己部署 Google Apps Script 端點才能寫入 Sheets。
-> 步驟見專案根目錄 README.md「部署 Google Sheets 寫入端點」章節。
+> 存檔為選用功能:要存入自己的 Google Sheets,才需要部署 Google Apps Script 端點。
+> 步驟見專案根目錄 README.md「選用:存入自己的 Google Sheets」章節。未設定則略過存檔。
 > 部署後,把網址填入下面這行,或建立 `config.json`(見 config.example.json)。
 
 ## 觸發條件(符合任一即啟動本skill)
@@ -131,15 +131,16 @@ python3 scripts/run_cross.py --date "1985-03-20 10:30" --tz Asia/Taipei --lat 25
 ### 單項層級
 直接跑該系統 skill 並依其說明解讀;姓名學+易經以當事人姓名與當下時間起卦;擇日列候選日沖煞生肖與吉時,吉時再避當事人生肖。
 
-## 第四步:存檔(必做,每次報告結束後強制執行,不可省略)
+## 第四步:存檔(選用,有設定網址才執行)
 
 報告完成後,組摘要 JSON 並執行:
 ```bash
 python3 scripts/save_to_sheets.py --json '{"姓名":"...","性別":"...","出生時間":"...","出生地":"...","問事類別":"...","紫微摘要":"...","占星摘要":"...","易經摘要":"...","姓名學摘要":"...","擇日摘要":"...","結論":"..."}'
 ```
 - 各摘要 ≤100 字;未用到的系統留空字串
-- URL 自動讀本檔 WEBHOOK_URL 行;寫入成功告知使用者「已存入 Google Drive/命理系統」
-- 失敗則告知並附完整摘要文字,請使用者手動保存
+- URL 自動讀 config.json 或本檔 WEBHOOK_URL 行;寫入成功告知使用者「已存入 Google Drive/命理系統」
+- **未設定網址**(回報「找不到存檔網址」)→ 不算失敗,不重試,改為一句話提示「可以匯出 PDF 保存這份報告」
+- 有設定但寫入失敗 → 告知原因並附完整摘要文字,請使用者手動保存
 
 ### PDF 匯出(使用者要求時執行)
 ```bash
@@ -150,4 +151,4 @@ python3 scripts/export_pdf.py --name "王小明" --date "2026-06-13" --content "
 - 產生後用 present_files 讓使用者下載
 - 如需上傳 Google Drive「命理系統」資料夾,加 --webhook URL(需先在 Apps Script 加 upload_pdf 處理器,或請使用者手動上傳)
 
-⚠️ **寫入鐵則**:報告六節內容全部輸出完畢後,無論使用者有無要求,**必須自動執行 save_to_sheets.py**。不可等待使用者提醒,不可省略。寫入成功後告知「✓ 已存入 Google Drive／命理系統」。唯一例外:測試資料(虛構生辰)不寫入,並在執行紀錄表註明。
+⚠️ **存檔規則**:報告六節內容全部輸出完畢後,**有設定存檔網址就自動執行 save_to_sheets.py**,不必等使用者提醒;未設定則略過並提示可匯出 PDF。寫入成功後告知「✓ 已存入 Google Drive／命理系統」。唯一例外:測試資料(虛構生辰)不寫入,並在執行紀錄表註明。
