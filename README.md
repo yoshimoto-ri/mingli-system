@@ -127,7 +127,7 @@ pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented
 
 ## 致謝
 
-參考了 [Wolke/bazi-mingli](https://github.com/Wolke/bazi-mingli) 的八字十神體系設計，以及 [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) 的資料收集追問邏輯。
+早期版本參考了 [Wolke/bazi-mingli](https://github.com/Wolke/bazi-mingli)（CC BY-NC-SA 4.0）的八字十神體系設計；現行 `bazi-reference` 的參考文件已全部重新撰寫，不含該專案內容。另參考了 [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) 的資料收集追問邏輯。
 
 ## 三台電腦同步與打包(Chromebook / Mac / Windows)
 
