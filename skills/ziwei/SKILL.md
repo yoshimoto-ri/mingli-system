@@ -5,6 +5,8 @@ description: 紫微斗數排盤與解讀(三合派+中州派),含本命十二宮
 
 # 紫微斗數 (ziwei)
 
+> ⚠️ **先判斷層級**:這次的答案若用到兩套以上系統(例如與西洋占星對照),或要推論未來影響/應期 → 不要單獨跑本 skill,改走 mingli-master 交叉流程(`mingli-master/scripts/run_cross.py`,已固定帶 `--flying`)。只看紫微本命單項時才直接用本 skill。
+
 排盤引擎:py-iztro + 獨立規則引擎 `ziwei_rules.py` 交叉驗證(內建真太陽時 + DST + 子時換日規則,與 calendar-converter 一致)。
 
 **口徑(門派)固定在 `school.json`**:門派(全書/中州)、年界(正月初一)、閏月規則、四化覆寫、亮度覆寫。每次輸出開頭都會回報「口徑」,解讀時須在報告中註明。
