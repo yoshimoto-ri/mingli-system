@@ -144,11 +144,14 @@ python3 scripts/save_to_sheets.py --json '{"姓名":"...","性別":"...","出生
 
 ### PDF 匯出(使用者要求時執行)
 ```bash
-python3 scripts/export_pdf.py --name "王小明" --date "2026-06-13" --content "報告全文..."
+python3 scripts/export_pdf.py --name "王小明" --date "2026-06-13" --content-file report.md --out-dir .
+# 短內容也可用 --content "報告全文(Markdown)..."
 ```
-- 檔名自動為「姓名_日期.pdf」
-- 中文字型使用 NotoSerifCJK,自動嵌入
-- 產生後用 present_files 讓使用者下載
-- 如需上傳 Google Drive「命理系統」資料夾,加 --webhook URL(需先在 Apps Script 加 upload_pdf 處理器,或請使用者手動上傳)
+- 以 HTML 排版,再用 Chrome/Chromium headless 輸出 PDF;支援標題、表格、清單、引言、粗體
+- 需要本機有 Chrome 或 Chromium(找不到時可用環境變數 `CHROME_PATH` 指定)與中文字型(Linux:`fonts-noto-cjk`)
+- 檔名自動為「姓名_日期.pdf」;回傳 `ok:false` 代表沒產生或中文字型沒嵌入,**不可把失敗的檔案交給使用者**
+- 給當事人的 PDF 用白話,不放內部備註
+- 產生後把檔案交給使用者下載
+- 如需上傳 Google Drive,加 `--webhook URL`(需先在 Apps Script 加 upload_pdf 處理器),或請使用者手動上傳
 
 ⚠️ **存檔規則**:報告六節內容全部輸出完畢後,**有設定存檔網址就自動執行 save_to_sheets.py**,不必等使用者提醒;未設定則略過並提示可匯出 PDF。寫入成功後告知「✓ 已存入 Google Drive／命理系統」。唯一例外:測試資料(虛構生辰)不寫入,並在執行紀錄表註明。
