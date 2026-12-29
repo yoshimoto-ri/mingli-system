@@ -5,6 +5,8 @@ description: 西洋占星排盤與解讀,含古典占星(必然尊貴/吉凶星)
 
 # 西洋占星 (western-astrology)
 
+> ⚠️ **先判斷層級**:這次的答案若用到兩套以上系統(例如與紫微對照),或要推論未來影響/應期 → 不要單獨跑本 skill,改走 mingli-master 交叉流程(`mingli-master/scripts/run_cross.py`,含時辰敏感度與年度行運)。只看占星單項時才直接用本 skill。
+
 ## 排盤(必跑 script)
 
 本命盤(需出生當地時間/時區/經緯度;緯度經度由出生城市查知名座標):
