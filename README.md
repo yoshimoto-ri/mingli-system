@@ -90,13 +90,44 @@ pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented
 
 涉及健康問題一律提醒就醫；命理僅供參考，不作為重大財務、法律決策的唯一依據。
 
-## License
+## 授權與使用方式
 
-MIT License，詳見 [LICENSE](LICENSE)。
+### 本專案
+
+本專案自己寫的程式碼、skill 說明與流程採用 **MIT License**（詳見 [LICENSE](LICENSE)）：可以自由使用、修改、再發佈，也可以用於商業用途（含收費的命理服務），只需保留原版權與授權聲明。本專案依「現狀」提供，不負任何擔保責任。
+
+### 第三方套件（各自授權，商用前請自行確認）
+
+本專案執行時會安裝下列套件。它們**不包含在本專案的 MIT 授權內**，各自依原作者的授權條款使用：
+
+| 套件 | 用途 | 授權 | 商用注意 |
+|---|---|---|---|
+| [pyswisseph](https://astrorigin.com/pyswisseph) / [Swiss Ephemeris](https://www.astro.com/swisseph/) | 西洋占星行星位置 | **AGPL-3.0 或 Swiss Ephemeris Professional License（二選一）** | ⚠️ 見下方說明 |
+| [lunar-python](https://github.com/6tail/lunar-python) | 農曆、干支、節氣 | MIT | 保留授權聲明即可 |
+| [py-iztro](https://github.com/x-haose/py-iztro) | 紫微斗數排盤 | 截至 2026-12 原專案未附授權檔 | 商用前請向原作者確認授權 |
+| [opencc-python-reimplemented](https://pypi.org/project/opencc-python-reimplemented/) | 繁簡轉換 | Apache-2.0 | 保留授權與聲明 |
+
+**Swiss Ephemeris 特別說明**：它採雙授權，使用者必須在 **AGPL** 與 **Professional License** 之間擇一。
+
+- 個人自用、學習研究：依 AGPL 使用即可。
+- 以使用 Swiss Ephemeris 的軟體對外提供服務（網站、App、API、收費排盤等）：若選 AGPL，須依 AGPL 公開整個服務的原始碼（含透過網路提供服務的情形）；不想公開，就要向 Astrodienst 購買 Professional License。
+- 本專案的 MIT 授權**不會**取代或豁免 Swiss Ephemeris 的授權義務；使用本專案的人須自行取得適合的授權。
+
+### 命理內容與參考書籍
+
+紫微斗數口徑參考王亭之中州派與欽天門相關著作，程式中僅記錄規則與頁碼出處，不收錄書籍原文。書籍內容的著作權屬原作者。
+
+### 用於收費服務時
+
+- 透過 Claude 產生報告：請遵守 [Anthropic 的服務條款與使用政策](https://www.anthropic.com/legal)。個人方案（Free／Pro／Max）供個人使用；若要做成讓多人直接使用的平台或服務，請改用 Anthropic API 並適用其商業條款。
+- 蒐集客戶的姓名、生辰等資料，請遵守當地個人資料保護法規，並告知客戶資料的保存與用途。
+- 報告請註明「命理僅供參考」，不宣稱能取代醫療、法律、財務等專業意見。
+
+以上為使用說明，不構成法律意見；授權有疑義請以各套件原始條款為準。
 
 ## 致謝
 
-參考了 [Wolke/bazi-mingli](https://github.com/Wolke/bazi-mingli) 的八字十神體系設計，以及 [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) 的資料收集追問邏輯。
+早期版本參考了 [Wolke/bazi-mingli](https://github.com/Wolke/bazi-mingli)（CC BY-NC-SA 4.0）的八字十神體系設計；現行 `bazi-reference` 的參考文件已全部重新撰寫，不含該專案內容。另參考了 [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) 的資料收集追問邏輯。
 
 ## 三台電腦同步與打包(Chromebook / Mac / Windows)
 
@@ -111,4 +142,4 @@ GitHub 是唯一主版本。任何一台改完就 push,換到另一台先 pull �
 
 - 打包結果在 `dist/`,每個 skill 一個 zip,用 claude.ai 的「取代」上傳。
 - **`skills/mingli-master/config.json` 存放存檔網址,只放在 Chromebook / Mac 本機,不進 GitHub、不放 Windows。**
-  打包腳本會自動帶入;缺少時會跳過 mingli-master,避免上傳後存檔功能失效。
+  打包腳本有 config.json 就自動帶入;沒有也照常打包(存檔為選用功能)。
