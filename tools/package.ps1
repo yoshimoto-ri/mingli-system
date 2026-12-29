@@ -4,7 +4,7 @@
 # 若出現「已停用指令碼執行」,先執行一次:
 #        Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 # 產出在 dist\,每個 skill 一個 zip;zip 內路徑用「/」,上傳 claude.ai 與 Linux/Mac 都能正確解開。
-# Windows 不存放金鑰:mingli-master 沒有 config.json 時會跳過,請改在 Chromebook / Mac 打包。
+# config.json 為選用(存入自己的 Google Sheets 才需要);沒有也照常打包。
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Skills)
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -16,10 +16,6 @@ if (-not $Skills) { $Skills = Get-ChildItem (Join-Path $root "skills") -Director
 foreach ($s in $Skills) {
     $src = Join-Path (Join-Path $root "skills") $s
     if (-not (Test-Path (Join-Path $src "SKILL.md"))) { Write-Host "略過 $s(找不到 SKILL.md)"; continue }
-    if ($s -eq "mingli-master" -and -not (Test-Path (Join-Path $src "config.json"))) {
-        Write-Host "⚠ 略過 mingli-master:沒有 config.json,打包後存檔網址會遺失。請在 Chromebook / Mac 打包。" -ForegroundColor Yellow
-        continue
-    }
     $zipPath = Join-Path $dist "$s.zip"
     if (Test-Path $zipPath) { Remove-Item $zipPath }
     $zip = [System.IO.Compression.ZipFile]::Open($zipPath, "Create")
