@@ -34,8 +34,10 @@ Claude 是語言模型，長於理解與敘述，但不擅長精確的曆法換�
 ```bash
 git clone https://github.com/<你的帳號>/mingli-system.git
 cp -r mingli-system/skills/* ~/.claude/skills/
-pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented reportlab
+pip install lunar-python py-iztro pyswisseph opencc-python-reimplemented
 ```
+
+匯出 PDF 需要本機有 Chrome 或 Chromium，以及中文字型（Linux：`sudo apt install fonts-noto-cjk`；Mac / Windows 內建即可）。
 
 ## 選用：存入自己的 Google Sheets
 
