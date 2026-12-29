@@ -1,6 +1,6 @@
 # 全面命理預測系統 (Mingli System)
 
-一套給 [Claude](https://claude.ai) 使用的命理分析 Skill 系統，整合紫微斗數、西洋占星、易經卜卦、農民曆擇日、姓名學、八字五行等多套命理工具，以精確運算（Python + Swiss Ephemeris + lunar-python）搭配 LLM 的解讀能力，並可將分析結果自動存入你自己的 Google Sheets。
+一套給 [Claude](https://claude.ai) 使用的命理分析 Skill 系統，整合紫微斗數、西洋占星、易經卜卦、農民曆擇日、姓名學、八字五行等多套命理工具，以精確運算（Python + Swiss Ephemeris + lunar-python）搭配 LLM 的解讀能力，並可將分析結果做成PDF。
 
 ## 為什麼要把運算和解讀分開？
 
